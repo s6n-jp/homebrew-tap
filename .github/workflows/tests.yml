@@ -9,17 +9,14 @@ jobs:
     strategy:
       matrix:
         os:
-          - ubuntu-22.04
           - ubuntu-24.04
-          - macos-13
-          - macos-14
           - macos-15
     runs-on: ${{ matrix.os }}
     env:
       BOTTLES_DIR: ${{ format('{0}/bottles', github.workspace) }}
     steps:
       - name: Pre-test steps
-        uses: Homebrew/actions/pre-build@master
+        uses: Homebrew/actions/pre-build@main
         with:
           bottles-directory: ${{ env.BOTTLES_DIR }}
 
@@ -35,7 +32,7 @@ jobs:
 
       - name: Post-build steps
         if: always()
-        uses: Homebrew/actions/post-build@master
+        uses: Homebrew/actions/post-build@main
         with:
           runner: ${{ matrix.os }}
           bottles-directory: ${{ env.BOTTLES_DIR }}
