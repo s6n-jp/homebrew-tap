@@ -1,8 +1,8 @@
 class Ghr < Formula
   desc "Yet another repository management with auto-attaching profiles"
   homepage "https://github.com/siketyan/ghr"
-  url "https://github.com/siketyan/ghr/archive/refs/tags/v0.4.5.tar.gz"
-  sha256 "d3a02931fdc8a7908fb723f231a41b8fb180b1a63dcd2f5a9b30219e97f67557"
+  url "https://github.com/siketyan/ghr/archive/refs/tags/v0.5.1.tar.gz"
+  sha256 "db28c089cd7b64c68c88c6a360b046b8ed2348a76571093669706e4a30c1a426"
   license "MIT"
 
   bottle do
@@ -14,7 +14,6 @@ class Ghr < Formula
   end
 
   depends_on "rust" => :build
-  depends_on "libgit2"
   depends_on "openssl@3"
 
   on_linux do
@@ -24,9 +23,7 @@ class Ghr < Formula
 
   def install
     system "cargo", "install", *std_cargo_args
-
-    bash_completion.install "resources/shell/bash/ghr-completion.bash"
-    fish_completion.install "resources/shell/fish/ghr-completion.fish"
+    generate_completions_from_executable(bin/"ghr", "shell", "--completion")
   end
 
   test do
