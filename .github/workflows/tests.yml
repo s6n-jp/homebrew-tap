@@ -10,7 +10,7 @@ jobs:
       matrix:
         os:
           - ubuntu-24.04
-          - macos-15
+          - xcode-27
     runs-on: ${{ matrix.os }}
     env:
       BOTTLES_DIR: ${{ format('{0}/bottles', github.workspace) }}
