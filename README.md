@@ -1,11 +1,9 @@
 # s6n-jp Tap
 
-## How do I install these formulae?
+This tap has moved to [siketyan/homebrew-tap](https://github.com/siketyan/homebrew-tap).
 
-`brew install s6n-jp/tap/<formula>`
+```shell
+brew install siketyan/tap/<formula>
+```
 
-Or `brew tap s6n-jp/tap` and then `brew install <formula>`.
-
-## Documentation
-
-`brew help`, `man brew` or check [Homebrew's documentation](https://docs.brew.sh).
+Formulae installed from `s6n-jp/tap` are migrated automatically on `brew update`.
